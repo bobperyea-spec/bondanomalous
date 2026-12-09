@@ -40,7 +40,7 @@ body {
     radial-gradient(circle, var(--violet) 2.5px, transparent 3px);
   background-size: 260px 260px, 340px 340px, 420px 420px, 300px 300px;
   background-position: 0 0, 90px 130px, 40px 210px, 180px 60px;
-  background-attachment: fixed;
+  background-attachment: scroll;
   overflow-x: hidden;
 }
 
