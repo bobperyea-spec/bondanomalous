@@ -2,5 +2,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/oasirble/bondanomalous.com/
-    - /bin/cp -Rf index.html 404.html app.js style.css feed.xml search-index.json sitemap.xml robots.txt favicon.svg logo.png $DEPLOYPATH
+    - /bin/cp -Rf index.html 404.html app.js style.css feed.xml search-index.json sitemap.xml robots.txt BingSiteAuth.xml cfa2014584467aa8419e9e34eba2cbbd.txt favicon.svg logo.png $DEPLOYPATH
     - /bin/cp -Rf about c latest mascots $DEPLOYPATH
