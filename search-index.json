@@ -688,5 +688,80 @@
     "source_name": "9News",
     "source_url": "https://www.9news.com/article/entertainment/events/sundance/sundance-films-colorado-connections-2027/73-d2be88d8-2314-4ae9-ac77-16568a378301",
     "id": 46
+  },
+  {
+    "title": "Pentagon Publishes Ninth Batch of UAP Files, Bringing the Portal to 602",
+    "summary": "The Department of War says it released its ninth batch of declassified and historical UAP files on Friday, as part of the PURSUE program. One trade report counts 81 new files, 58 of them tied to the July and August 1952 Washington flap, though that tally comes from a secondary source.",
+    "date": "2026-12-12",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "PURSUE",
+      "UAP files",
+      "1952 Washington flap"
+    ],
+    "source_name": "Department of War",
+    "source_url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/",
+    "id": 47
+  },
+  {
+    "title": "New UFO Files Include a Report of a Silent, Smoke-Like Object Near the Ground",
+    "summary": "CBS News reports that the ninth Pentagon release includes an account of a smoke-like object moving close to the ground near a sensitive national security site. Local coverage describes it as silent; the files record what witnesses said they saw, and no cause is established.",
+    "date": "2026-12-12",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "Smoke-like object",
+      "Pentagon files",
+      "Witness report"
+    ],
+    "source_name": "CBS News",
+    "source_url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
+    "id": 48
+  },
+  {
+    "title": "Newly Released File Carries a Second-Hand Claim of a Seized Alien Body in the 1960s",
+    "summary": "NewsNation points to a second-hand account in the Pentagon's latest UAP release that claims the U.S. government seized the remains of an alien near Canada in the mid-1960s. The claim is attributed to a man named Biby, who said a friend told him; nothing in the report confirms it.",
+    "date": "2026-12-12",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "Alien body claim",
+      "Robert Biby",
+      "Declassified files"
+    ],
+    "source_name": "NewsNation",
+    "source_url": "https://www.newsnationnow.com/politics/alien-body-seized-near-canada-robert-biby/",
+    "id": 49
+  },
+  {
+    "title": "Connecticut Bigfoot Report Near Pachaug State Forest Sparks Local Debate",
+    "summary": "WJAR reports that a July 5 sighting near Voluntown, Connecticut has residents arguing over whether Bigfoot could live in the state, with a Bigfoot Field Researchers Organization rep describing the account. The coverage mentions no photo or video evidence, and some neighbors say darkness and fatigue could explain it.",
+    "date": "2026-12-12",
+    "category": "bigfoot",
+    "category_name": "Bigfoot",
+    "tags": [
+      "Connecticut",
+      "Pachaug State Forest",
+      "BFRO"
+    ],
+    "source_name": "WJAR",
+    "source_url": "https://turnto10.com/news/local/reported-bigfoot-sighting-sparks-debate-in-connecticut-voluntown-field-researchers-organization-pachaug-state-forest-december-11-2026",
+    "id": 50
+  },
+  {
+    "title": "Austin Tattoo Artist Designs USPS Cryptid Stamps, With Mothman and Champ on the Sheet",
+    "summary": "KUT reports that Austin artist Nat Power designed a set of U.S. postal stamps depicting legendary creatures from different regions, including the Jackalope, Mothman and Champ. The stamps are due next year, according to the station.",
+    "date": "2026-12-12",
+    "category": "cryptids",
+    "category_name": "Cryptids",
+    "tags": [
+      "USPS stamps",
+      "Mothman",
+      "Nat Power"
+    ],
+    "source_name": "KUT News",
+    "source_url": "https://www.kut.org/texasstandard/2026-12-11/austin-tx-cryptid-postal-stamps-tattoo-artist-nat-power",
+    "id": 51
   }
 ]
