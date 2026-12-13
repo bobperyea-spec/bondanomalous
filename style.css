@@ -434,3 +434,7 @@ h1.display { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0.2em 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- home banner ---------- */
+.home-banner { background: var(--ink); border-bottom: 3px solid var(--ink); line-height: 0; }
+.home-banner img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center; }
