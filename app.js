@@ -90,4 +90,121 @@
       if (e.key === 'Escape' && mega.open) mega.open = false;
     });
   }
+  // Comments under each story card. Reads approved comments from Supabase; new comments go to the
+  // bondanomalous-comment edge function, which holds them for Bob's approval. See COMMENTS.md.
+  var SB_URL = 'https://qcsnxchphbtgumdazbpq.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjc254Y2hwaGJ0Z3VtZGF6YnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzNzc0NDQsImV4cCI6MjEwODk1MzQ0NH0.9iTTsSe09SQR_I3RGaYWrPUv8wR3H0pGyYJIFc-abgQ'; // public anon key, read-only by design
+  var FN_URL = SB_URL + '/functions/v1/bondanomalous-comment';
+  var boxes = document.querySelectorAll('.comments[data-post]');
+  if (boxes.length && window.fetch) {
+    var sbHeaders = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+    var counts = {};
+    var label = function (btn, n) {
+      btn.textContent = n ? 'Comments (' + n + ')' : 'Add a comment';
+    };
+    var el = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    var niceDate = function (iso) {
+      var d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    };
+    var renderComment = function (c) {
+      var li = el('li', 'comment');
+      var head = el('p', 'comment-meta');
+      head.appendChild(el('strong', null, c.name));
+      var t = el('time', null, niceDate(c.created_at));
+      t.setAttribute('datetime', c.created_at);
+      head.appendChild(document.createTextNode(' '));
+      head.appendChild(t);
+      li.appendChild(head);
+      li.appendChild(el('p', 'comment-body', c.body));
+      return li;
+    };
+    var buildPanel = function (box, panel, btn) {
+      var post = box.getAttribute('data-post');
+      var list = el('ol', 'comment-list');
+      var msg = el('p', 'comment-status', 'Loading comments...');
+      msg.setAttribute('role', 'status');
+      panel.appendChild(msg);
+      panel.appendChild(list);
+      fetch(SB_URL + '/rest/v1/bondanomalous_comments?select=name,body,created_at&post_id=eq.' + encodeURIComponent(post) + '&order=created_at.asc', { headers: sbHeaders })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (rows) {
+          rows.forEach(function (c) { list.appendChild(renderComment(c)); });
+          msg.textContent = rows.length ? '' : 'No comments yet. Be the first.';
+        })
+        .catch(function () { msg.textContent = 'Comments could not load right now.'; });
+
+      var opened = Date.now();
+      var form = el('form', 'comment-form');
+      form.noValidate = false;
+      var id = 'c' + post;
+      form.innerHTML =
+        '<label for="' + id + '-name">Your name</label>' +
+        '<input id="' + id + '-name" name="name" maxlength="40" required autocomplete="nickname">' +
+        '<label for="' + id + '-body">Your comment</label>' +
+        '<textarea id="' + id + '-body" name="body" rows="4" minlength="2" maxlength="1500" required></textarea>' +
+        '<div class="hp" aria-hidden="true"><label for="' + id + '-web">Leave this empty</label>' +
+        '<input id="' + id + '-web" name="website" tabindex="-1" autocomplete="off"></div>' +
+        '<p class="comment-note">Comments show up after a quick review. Please keep it friendly.</p>' +
+        '<button type="submit">Post comment</button>' +
+        '<p class="comment-result" role="status"></p>';
+      panel.appendChild(form);
+      var result = form.querySelector('.comment-result');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var submit = form.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        result.textContent = 'Sending...';
+        fetch(FN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'submit', post_id: Number(post),
+            name: form.elements.name.value, body: form.elements.body.value,
+            website: form.elements.website.value, t: Date.now() - opened
+          })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (x) {
+            if (!x.ok) throw new Error(x.d && x.d.error ? x.d.error : 'Something went wrong. Please try again.');
+            form.elements.body.value = '';
+            result.textContent = x.d.status === 'approved'
+              ? 'Thanks! Your comment is posted.'
+              : 'Thanks! Your comment will show up once it has been reviewed.';
+          })
+          .catch(function (err) { result.textContent = err.message || 'Something went wrong. Please try again.'; })
+          .then(function () { submit.disabled = false; });
+      });
+    };
+    Array.prototype.forEach.call(boxes, function (box) {
+      var btn = box.querySelector('.comment-toggle');
+      var panel = box.querySelector('.comment-panel');
+      if (!btn || !panel) return;
+      label(btn, 0);
+      box.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        if (!open && !panel.hasChildNodes()) buildPanel(box, panel, btn);
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    });
+    fetch(SB_URL + '/rest/v1/rpc/bondanomalous_comment_counts', {
+      method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sbHeaders), body: '{}'
+    })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        rows.forEach(function (r) { counts[r.post_id] = r.n; });
+        Array.prototype.forEach.call(boxes, function (box) {
+          var btn = box.querySelector('.comment-toggle');
+          if (btn) label(btn, counts[box.getAttribute('data-post')] || 0);
+        });
+      })
+      .catch(function () {});
+  }
 })();

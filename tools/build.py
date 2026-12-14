@@ -73,10 +73,12 @@ def card(s, heading="h3", featured=False):
         '  <p class="card-summary">%s</p>\n'
         '  <ul class="tags" aria-label="Tags">%s</ul>\n'
         '  <p class="card-source"><a class="ext-link" href="%s" rel="noopener nofollow" target="_blank">Read at %s<span class="sr-only"> (opens in a new tab)</span></a></p>\n'
+        '  <div class="comments" data-post="%d" hidden><button type="button" class="comment-toggle" aria-expanded="false" aria-controls="cm-%d">Comments</button><div class="comment-panel" id="cm-%d" hidden></div></div>\n'
         '</article>'
     ) % (" featured" if featured else " ", s["id"], c["accent"], s["category"], s["category"], c["alt"],
          c["badge_w"], c["badge_h"], esc(s["category_name"]), s["date"], nice_date(s["date"]),
-         heading, esc(s["title"]), heading, esc(s["summary"]), tags, esc(s["source_url"]), esc(s["source_name"]))
+         heading, esc(s["title"]), heading, esc(s["summary"]), tags, esc(s["source_url"]), esc(s["source_name"]),
+         s["id"], s["id"], s["id"])
 
 
 def plural(n):
