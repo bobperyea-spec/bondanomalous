@@ -808,5 +808,20 @@
     "source_name": "KUT News",
     "source_url": "https://www.kut.org/texasstandard/2026-12-11/austin-tx-cryptid-postal-stamps-tattoo-artist-nat-power",
     "id": 51
+  },
+  {
+    "title": "Dunkin' Chile Beams a Franchise Manual Toward Space, and Scientists Raise Concerns",
+    "summary": "Dunkin' Chile and the ad agency theplan say they are broadcasting a binary-coded message from a cup-shaped antenna at the Mamalluca Observatory, aimed at any aliens who might want to open a store. SETI Institute CEO Bill Diamond told Futurism the signal is weak and would not reach nearby stars, and some scientists cite the dark forest hypothesis as a reason to avoid broadcasting at all.",
+    "date": "2026-12-14",
+    "category": "strange-occurrences",
+    "category_name": "Strange Occurrences",
+    "tags": [
+      "SETI",
+      "Dunkin' Chile",
+      "Messaging extraterrestrial intelligence"
+    ],
+    "source_name": "Futurism",
+    "source_url": "https://futurism.com/space/dunkin-donuts-message-aliens",
+    "id": 55
   }
 ]
