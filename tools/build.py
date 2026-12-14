@@ -5,6 +5,7 @@ Rewrites, in place:
   index.html            featured card, date groups (newest 14 stories), category tile counts
   latest/index.html     every story, newest first, plus the total count
   c/<category>/index.html   story count and story cards
+  s/<id>-<slug>/index.html  one page per story (summary, source link, comments)
   feed.xml              RSS items for every story
   sitemap.xml           lastmod dates
 
@@ -19,6 +20,7 @@ from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME_LIMIT = 14
+ASSET_V = "20261214"  # bump with the ?v= on style.css and app.js in every page when those files change
 
 
 def esc(s):
@@ -60,6 +62,16 @@ def nice_date(d):
     return "%s %d, %d" % (dt.strftime("%B"), dt.day, dt.year)
 
 
+def slugify(t):
+    x = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:60].strip("-")
+    return x or "story"
+
+
+def story_path(s):
+    """Site path of a story's own page. app.js builds the same path (see storyPath there)."""
+    return "/s/%d-%s/" % (s["id"], slugify(s["title"]))
+
+
 def card(s, heading="h3", featured=False):
     c = cats[s["category"]]
     tags = "".join("<li>%s</li>" % esc(t) for t in s["tags"])
@@ -69,16 +81,16 @@ def card(s, heading="h3", featured=False):
         '    <a class="badge" href="/c/%s/"><span class="mascot mascot-sm"><img src="/mascots/%s.png" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></span><span>%s</span></a>\n'
         '    <time datetime="%s">%s</time>\n'
         '  </div>\n'
-        '  <%s class="card-title">%s</%s>\n'
+        '  <%s class="card-title"><a href="%s">%s</a></%s>\n'
         '  <p class="card-summary">%s</p>\n'
         '  <ul class="tags" aria-label="Tags">%s</ul>\n'
         '  <p class="card-source"><a class="ext-link" href="%s" rel="noopener nofollow" target="_blank">Read at %s<span class="sr-only"> (opens in a new tab)</span></a></p>\n'
-        '  <div class="comments" data-post="%d" hidden><button type="button" class="comment-toggle" aria-expanded="false" aria-controls="cm-%d">Comments</button><div class="comment-panel" id="cm-%d" hidden></div></div>\n'
+        '  <p class="card-comments"><a class="comment-link" href="%s#comments" data-post="%d">Comments</a></p>\n'
         '</article>'
     ) % (" featured" if featured else " ", s["id"], c["accent"], s["category"], s["category"], c["alt"],
          c["badge_w"], c["badge_h"], esc(s["category_name"]), s["date"], nice_date(s["date"]),
-         heading, esc(s["title"]), heading, esc(s["summary"]), tags, esc(s["source_url"]), esc(s["source_name"]),
-         s["id"], s["id"], s["id"])
+         heading, story_path(s), esc(s["title"]), heading, esc(s["summary"]), tags, esc(s["source_url"]), esc(s["source_name"]),
+         story_path(s), s["id"])
 
 
 def plural(n):
@@ -146,6 +158,79 @@ def build_cats():
         wr(p, h)
 
 
+def build_stories():
+    """One page per story at /s/<id>-<slug>/ with the summary, the source link and comments."""
+    about = rd("about/index.html")
+    chrome_top = about[about.index('<a class="skip-link"'):about.index("</header>") + len("</header>")]
+    chrome_bottom = about[about.index('<footer class="site-footer">'):]
+    keep = set()
+    for s in stories:
+        c = cats[s["category"]]
+        path = story_path(s)
+        keep.add(path.strip("/").split("/")[1])
+        url = "https://bondanomalous.com" + path
+        title = esc(s["title"])
+        desc = esc(s["summary"])
+        tags = "".join("<li>%s</li>" % esc(t) for t in s["tags"])
+        more = [x for x in stories if x["category"] == s["category"] and x["id"] != s["id"]][:4]
+        more_html = ""
+        if more:
+            more_html = ('  <section class="story-more" aria-labelledby="more-h">\n    <h2 id="more-h" class="section-title">More %s</h2>\n'
+                         '    <ul class="story-more-list">%s</ul>\n  </section>\n') % (
+                esc(s["category_name"]),
+                "".join('<li><a href="%s">%s</a></li>' % (story_path(x), esc(x["title"])) for x in more))
+        page = (
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s | Bondanomalous</title>\n<meta name="description" content="%s">\n'
+            '<meta name="robots" content="index,follow">\n<link rel="canonical" href="%s">\n'
+            '<meta property="og:site_name" content="Bondanomalous">\n<meta property="og:type" content="article">\n'
+            '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+            '<meta property="og:url" content="%s">\n'
+            '<meta property="og:image" content="https://bondanomalous.com/mascots/bondanomalous-og.jpg">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            '<meta name="twitter:image" content="https://bondanomalous.com/mascots/bondanomalous-og.jpg">\n'
+            '<link rel="alternate" type="application/rss+xml" title="Bondanomalous" href="/feed.xml">\n'
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/style.css?v=%s">\n'
+            '<script src="/app.js?v=%s" defer></script>\n</head>\n'
+            '<body id="top" class="story-page" style="--accent:%s">\n%s\n'
+            '<nav class="breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>'
+            '<li><a href="/c/%s/">%s</a></li><li><span aria-current="page">Story</span></li></ol></nav>\n'
+            '<main id="main" tabindex="-1">\n<div class="wrap section story-wrap">\n'
+            '  <article class="story" id="post-%d">\n'
+            '    <div class="card-top">\n'
+            '      <a class="badge" href="/c/%s/"><span class="mascot mascot-sm"><img src="/mascots/%s.png" alt="%s" width="%s" height="%s" decoding="async"></span><span>%s</span></a>\n'
+            '      <time datetime="%s">%s</time>\n'
+            '    </div>\n'
+            '    <h1 class="story-title">%s</h1>\n'
+            '    <p class="story-summary">%s</p>\n'
+            '    <ul class="tags" aria-label="Tags">%s</ul>\n'
+            '    <p class="story-source"><a class="btn" href="%s" rel="noopener nofollow" target="_blank">Read the full story at %s<span class="sr-only"> (opens in a new tab)</span></a></p>\n'
+            '    <p class="story-note">Summary written by Bondanomalous from the original report. Claims are not verified.</p>\n'
+            '  </article>\n'
+            '  <section class="comments story-comments" id="comments" data-post="%d" data-open aria-labelledby="comments-h">\n'
+            '    <h2 id="comments-h" class="section-title">Comments</h2>\n'
+            '    <div class="comment-panel"></div>\n'
+            '    <noscript><p class="muted">Turn on JavaScript to read and post comments.</p></noscript>\n'
+            '  </section>\n'
+            '%s'
+            '</div>\n</main>\n%s'
+        ) % (title, desc, url, title, desc, url, ASSET_V, ASSET_V, c["accent"], chrome_top,
+             s["category"], esc(s["category_name"]), s["id"],
+             s["category"], s["category"], c["alt"], c["badge_w"], c["badge_h"], esc(s["category_name"]),
+             s["date"], nice_date(s["date"]), title, desc, tags, esc(s["source_url"]), esc(s["source_name"]),
+             s["id"], more_html, chrome_bottom)
+        os.makedirs(os.path.join(ROOT, path.strip("/")), exist_ok=True)
+        wr(path.strip("/") + "/index.html", page)
+    # remove pages of stories that no longer exist (or whose title, and so slug, changed)
+    sdir = os.path.join(ROOT, "s")
+    for name in os.listdir(sdir):
+        if name not in keep and os.path.isfile(os.path.join(sdir, name, "index.html")):
+            os.remove(os.path.join(sdir, name, "index.html"))
+            os.rmdir(os.path.join(sdir, name))
+
+
 def rfc822(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 GMT")
 
@@ -158,13 +243,13 @@ def build_feed():
         out += (
             "    <item>\n"
             "      <title>%s</title>\n"
-            "      <link>%s</link>\n"
+            "      <link>https://bondanomalous.com%s</link>\n"
             '      <guid isPermaLink="false">bondanomalous-%d</guid>\n'
             "      <pubDate>%s</pubDate>\n"
             "      <category>%s</category>\n"
             "      <description>%s Read at %s: %s</description>\n"
             "    </item>\n"
-        ) % (esc(s["title"]), esc(s["source_url"]), s["id"], rfc822(s["date"]), esc(s["category_name"]),
+        ) % (esc(s["title"]), story_path(s), s["id"], rfc822(s["date"]), esc(s["category_name"]),
              esc(s["summary"]), esc(s["source_name"]), esc(s["source_url"]))
     out += "  </channel>\n</rss>\n"
     wr("feed.xml", out)
@@ -188,6 +273,9 @@ def build_sitemap():
             new = old
         return "<loc>%s</loc><lastmod>%s</lastmod>" % (loc, new)
     sm = re.sub(r"<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>", sub, sm)
+    sm = re.sub(r"  <url><loc>https://bondanomalous\.com/s/[^<]*</loc><lastmod>[^<]*</lastmod></url>\n", "", sm)
+    story_urls = "".join("  <url><loc>https://bondanomalous.com%s</loc><lastmod>%s</lastmod></url>\n" % (story_path(x), x["date"]) for x in stories)
+    sm = sm.replace("</urlset>", story_urls + "</urlset>")
     wr("sitemap.xml", sm)
 
 
@@ -195,6 +283,7 @@ if __name__ == "__main__":
     build_home()
     build_latest()
     build_cats()
+    build_stories()
     build_feed()
     build_sitemap()
     print("built %d stories, newest %s" % (len(stories), stories[0]["date"]))

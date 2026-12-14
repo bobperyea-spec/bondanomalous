@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+  // Same path rule as story_path() in tools/build.py.
+  var storyPath = function (p) {
+    var slug = String(p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+    return '/s/' + p.id + '-' + (slug || 'story') + '/';
+  };
+
   // Header search over /search-index.json. Works without JS too: the form submits to /latest/.
   var form = document.querySelector('form.site-search');
   var input = document.getElementById('q');
@@ -48,9 +54,7 @@
         hits.forEach(function (p) {
           var li = document.createElement('li');
           var a = document.createElement('a');
-          a.href = p.source_url;
-          a.rel = 'noopener nofollow';
-          a.target = '_blank';
+          a.href = storyPath(p);
           a.textContent = p.title;
           var meta = document.createElement('span');
           meta.className = 'meta';
@@ -96,11 +100,12 @@
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjc254Y2hwaGJ0Z3VtZGF6YnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzNzc0NDQsImV4cCI6MjEwODk1MzQ0NH0.9iTTsSe09SQR_I3RGaYWrPUv8wR3H0pGyYJIFc-abgQ'; // public anon key, read-only by design
   var FN_URL = SB_URL + '/functions/v1/bondanomalous-comment';
   var boxes = document.querySelectorAll('.comments[data-post]');
-  if (boxes.length && window.fetch) {
+  var links = document.querySelectorAll('.comment-link[data-post]');
+  if ((boxes.length || links.length) && window.fetch) {
     var sbHeaders = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
     var counts = {};
-    var label = function (btn, n) {
-      btn.textContent = n ? 'Comments (' + n + ')' : 'Add a comment';
+    var label = function (a, n) {
+      a.textContent = n ? (n === 1 ? '1 comment' : n + ' comments') : 'Add a comment';
     };
     var el = function (tag, cls, text) {
       var e = document.createElement(tag);
@@ -124,7 +129,7 @@
       li.appendChild(el('p', 'comment-body', c.body));
       return li;
     };
-    var buildPanel = function (box, panel, btn) {
+    var buildPanel = function (box, panel) {
       var post = box.getAttribute('data-post');
       var list = el('ol', 'comment-list');
       var msg = el('p', 'comment-status', 'Loading comments...');
@@ -172,6 +177,10 @@
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (x) {
             if (!x.ok) throw new Error(x.d && x.d.error ? x.d.error : 'Something went wrong. Please try again.');
+            if (x.d.status === 'approved') {
+              list.appendChild(renderComment({ name: form.elements.name.value, body: form.elements.body.value, created_at: new Date().toISOString() }));
+              msg.textContent = '';
+            }
             form.elements.body.value = '';
             result.textContent = x.d.status === 'approved'
               ? 'Thanks! Your comment is posted.'
@@ -181,28 +190,19 @@
           .then(function () { submit.disabled = false; });
       });
     };
+    // Story page: the comment section is open from the start.
     Array.prototype.forEach.call(boxes, function (box) {
-      var btn = box.querySelector('.comment-toggle');
       var panel = box.querySelector('.comment-panel');
-      if (!btn || !panel) return;
-      label(btn, 0);
-      box.hidden = false;
-      btn.addEventListener('click', function () {
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        if (!open && !panel.hasChildNodes()) buildPanel(box, panel, btn);
-        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        panel.hidden = open;
-      });
+      if (panel && box.hasAttribute('data-open')) buildPanel(box, panel);
     });
-    fetch(SB_URL + '/rest/v1/rpc/bondanomalous_comment_counts', {
+    if (links.length) fetch(SB_URL + '/rest/v1/rpc/bondanomalous_comment_counts', {
       method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sbHeaders), body: '{}'
     })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
         rows.forEach(function (r) { counts[r.post_id] = r.n; });
-        Array.prototype.forEach.call(boxes, function (box) {
-          var btn = box.querySelector('.comment-toggle');
-          if (btn) label(btn, counts[box.getAttribute('data-post')] || 0);
+        Array.prototype.forEach.call(links, function (a) {
+          label(a, counts[a.getAttribute('data-post')] || 0);
         });
       })
       .catch(function () {});

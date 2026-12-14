@@ -472,3 +472,24 @@ h1.display { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0.2em 0; }
 .mod-box blockquote { margin: 0.6rem 0 1rem; padding: 0.6rem 0.9rem; background: var(--cream); border-left: 5px solid var(--yellow); white-space: pre-wrap; overflow-wrap: anywhere; }
 .mod-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .comment-panel[hidden], .comments[hidden] { display: none; }
+
+/* ---------- story pages (/s/<id>-<slug>/) and card links ---------- */
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a:hover { color: var(--link); text-decoration: underline; }
+.card-comments { margin: 0; }
+.comment-link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--muted); }
+.story-wrap { max-width: 780px; display: grid; gap: 1.6rem; padding-block: 1rem 2.5rem; }
+.story {
+  display: flex; flex-direction: column; gap: 0.8rem;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 10px 10px 0 var(--accent); padding: 1.5rem;
+}
+.story .card-top { justify-content: flex-start; }
+.story-title { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0; line-height: 1.2; }
+.story-summary { font-size: 1.15rem; margin: 0; }
+.story-source { margin: 0.4rem 0 0; }
+.story-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.story-comments { border-top: 0; padding-top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); padding: 1.2rem 1.5rem 1.5rem; }
+.story-comments .section-title { margin: 0; }
+.story-more .section-title { margin-top: 0; }
+.story-more-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
