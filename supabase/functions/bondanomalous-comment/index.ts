@@ -4,9 +4,9 @@
 // POST {action:"moderate", token, decision:"approve"|"delete"} -> Bob's choice from the email link
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-// MODE: "hold_all" = every comment waits for Bob's approval (current setting).
-//       "rules"    = comments with no spam signals post right away; flagged ones wait for approval.
-const MODE: 'hold_all' | 'rules' = 'hold_all';
+// MODE: "hold_all" = every comment waits for Bob's approval.
+//       "rules"    = comments with no spam signals post right away; flagged ones wait for approval (current setting, chosen by Bob Dec 13, 2026).
+const MODE = 'rules' as 'hold_all' | 'rules';
 const SITE = 'https://bondanomalous.com';
 const TO = 'bobperyea@gmail.com';
 const FROM = 'Bondanomalous comments <hello@oasis19.com>';

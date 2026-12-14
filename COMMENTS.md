@@ -14,8 +14,8 @@ Written so any Claude (or a person) can maintain it.
 - **Approval page**: `admin/comment/index.html` (noindex, blocked in robots.txt). The email buttons open it; Bob presses Approve or Delete. Links keep working, so an approved comment can be deleted later from the same email.
 
 ## Modes (constant `MODE` at the top of the function)
-- `hold_all` (current): every comment waits for Bob's approval.
-- `rules`: comments with no spam signals post at once (Bob still gets an email with a Delete button); flagged ones wait.
+- `hold_all`: every comment waits for Bob's approval.
+- `rules` (current, Bob chose it Dec 13, 2026): comments with no spam signals post at once (Bob still gets an email with a Delete button); flagged ones wait.
 - An AI check (for example Claude Haiku through the Anthropic API) can be added where `reasons` is built; it needs an API key stored as a Supabase secret.
 
 ## Handy SQL (Supabase connector, execute_sql)

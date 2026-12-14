@@ -150,7 +150,7 @@
         '<textarea id="' + id + '-body" name="body" rows="4" minlength="2" maxlength="1500" required></textarea>' +
         '<div class="hp" aria-hidden="true"><label for="' + id + '-web">Leave this empty</label>' +
         '<input id="' + id + '-web" name="website" tabindex="-1" autocomplete="off"></div>' +
-        '<p class="comment-note">Comments show up after a quick review. Please keep it friendly.</p>' +
+        '<p class="comment-note">Please keep it friendly. Comments with links wait for a quick review.</p>' +
         '<button type="submit">Post comment</button>' +
         '<p class="comment-result" role="status"></p>';
       panel.appendChild(form);
