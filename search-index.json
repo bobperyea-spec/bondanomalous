@@ -853,5 +853,50 @@
     "source_name": "Futurism",
     "source_url": "https://futurism.com/space/dunkin-donuts-message-aliens",
     "id": 55
+  },
+  {
+    "title": "Avi Loeb Says Material Recovered From the Pacific Could Open a Door to UAP Research",
+    "summary": "Harvard physicist Avi Loeb says the material his team pulled from the Pacific Ocean could support future research into unidentified anomalous phenomena. His reading of the fragments is his own claim, and the samples have not been independently confirmed as anything beyond what mainstream analysis shows.",
+    "date": "2026-12-16",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "Avi Loeb",
+      "Pacific Ocean",
+      "UAP research"
+    ],
+    "source_name": "NewsNation",
+    "source_url": "https://www.newsnationnow.com/space/material-planet-uap-research-avi-loeb/",
+    "id": 58
+  },
+  {
+    "title": "Trade Press Looks at What to Feed a Gene-Edited Pet Dire Wolf",
+    "summary": "Petfood Industry takes up the question of diet for Colossal's engineered dire wolf pups, which come from gray wolf cells carrying 20 edits across 14 genes guided by ancient dire wolf DNA. Whether the animals are truly dire wolves is still disputed, so the piece treats them as a nutrition puzzle rather than a settled species.",
+    "date": "2026-12-16",
+    "category": "dire-wolves",
+    "category_name": "Dire Wolves",
+    "tags": [
+      "Colossal",
+      "Gene editing",
+      "Dire wolf diet"
+    ],
+    "source_name": "Petfood Industry",
+    "source_url": "https://www.petfoodindustry.com/blogs-columns/news-hound/blog/16581611/dnaappropriate-diets-for-genetically-modified-pet-dire-wolves",
+    "id": 59
+  },
+  {
+    "title": "Vice News Readies a Six-Episode Docuseries on UFOs and UAP",
+    "summary": "Vice Media is developing \"UFOs Undisclosed: A Vice News Investigation,\" a six-episode docuseries about unidentified aerial phenomena. Variety describes the subject as sitting where national security, government secrecy and public distrust meet.",
+    "date": "2026-12-16",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "Vice News",
+      "Docuseries",
+      "UAP"
+    ],
+    "source_name": "Variety",
+    "source_url": "https://variety.com/2026/tv/news/ufos-undisclosed-vice-news-unidentified-aerial-phenomena-1236975132/",
+    "id": 60
   }
 ]
