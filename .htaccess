@@ -1,0 +1,16 @@
+# Added Dec 2026: stop Google indexing directory listings and their sort links
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Directory-listing sort strings (?NA, ?ND, ?MA, ?SA, ?SD, ?C=N;O=A) go to the clean URL
+RewriteCond %{QUERY_STRING} ^([NMSD][AD]|C=[NMSD];O=[AD])$
+RewriteRule ^(.*)$ /$1? [R=301,L]
+
+# Folders with no page of their own go to the home page
+RewriteRule ^(c|mascots)/?$ / [R=301,L]
+
+# /index.html is the same page as /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
