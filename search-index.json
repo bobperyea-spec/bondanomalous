@@ -1,5 +1,65 @@
 [
   {
+    "title": "NYT Investigation Disputes Colossal's Claim of Reviving the Dire Wolf",
+    "summary": "A New York Times investigation published December 18 examined Colossal Biosciences' claim that it brought back the dire wolf by editing gray wolf DNA about 20 times. Per coverage of the report, the one pup carrying edits that match dire wolf fossils was reportedly born with serious abnormalities, and critics say the animals are edited gray wolves; Colossal's description of them as revived dire wolves is a claim, not an established fact.",
+    "date": "2026-12-19",
+    "category": "dire-wolves",
+    "category_name": "Dire Wolves",
+    "tags": [
+      "Colossal Biosciences",
+      "de-extinction",
+      "gene editing"
+    ],
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves/",
+    "id": 64
+  },
+  {
+    "title": "Utah Governor Thanks Skinwalker Ranch for an Economic Boost",
+    "summary": "Utah Gov. Spencer Cox, who has visited Skinwalker Ranch and appeared on a TV show about it, told KUTV he is grateful for the economic boost the ranch brings and called the show entertaining. The ranch is known for reports of paranormal activity, which remain unverified claims.",
+    "date": "2026-12-19",
+    "category": "skinwalker-ranch",
+    "category_name": "Skinwalker Ranch",
+    "tags": [
+      "Spencer Cox",
+      "Utah",
+      "Skinwalker Ranch TV show"
+    ],
+    "source_name": "KUTV",
+    "source_url": "https://kutv.com/news/local/utah-governor-grateful-for-skinwalker-ranch-economic-boost-calls-tv-show-entertaining",
+    "id": 65
+  },
+  {
+    "title": "Why Did UFO Reports Spike So Sharply in 1952?",
+    "summary": "A U.S. News article on the newly released government files says Americans filed an average of about 6.5 official UFO sightings per year between 1945 and 2026, which makes 1952 an outlier worth explaining. The piece looks at what drove that year's wave of reports.",
+    "date": "2026-12-19",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "1952",
+      "UFO sightings",
+      "declassified files"
+    ],
+    "source_name": "U.S. News & World Report",
+    "source_url": "https://www.usnews.com/news/national-news/articles/2026-12-18/why-were-there-so-many-ufo-sightings-in-1952",
+    "id": 66
+  },
+  {
+    "title": "Video of an Object Near the Sun Sparks Alien Spaceship Talk Online",
+    "summary": "India Today reports that a satellite video showing an object streaking past the Sun has set off online speculation that it could be a spacecraft. That is a claim from social media viewers; similar images from sun-watching spacecraft have in the past been traced to comets, camera artifacts or other ordinary causes.",
+    "date": "2026-12-19",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "SOHO",
+      "Sun",
+      "viral UFO video"
+    ],
+    "source_name": "India Today",
+    "source_url": "https://www.indiatoday.in/amp/science/story/is-that-an-alien-spaceship-flying-close-to-the-sun-video-sparks-speculation-soho-3064158-2026-12-18",
+    "id": 67
+  },
+  {
     "title": "House Panel Hears MKUltra Hypnosis Theory in Robert Kennedy Assassination Hearing",
     "summary": "A House Oversight task force led by Rep. Anna Paulina Luna held a December 15 hearing titled \"Mind Control and Accountability,\" where witnesses argued Sirhan Sirhan may have been in a trance during the 1968 shooting and urged ballistics tests on a second gun. Luna said she was not claiming Sirhan was a programmed assassin, and the multiple-shooter and switched-bullet claims remain unproven allegations.",
     "date": "2026-12-18",
