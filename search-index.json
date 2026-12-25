@@ -1183,5 +1183,50 @@
     "source_name": "Popular Mechanics",
     "source_url": "https://www.popularmechanics.com/science/archaeology/a74777510/restricted-nuclear-site-next-to-area-51/",
     "id": 79
+  },
+  {
+    "title": "Al Jazeera Reports Critics Doubt the Value of the Latest Pentagon UFO File Releases",
+    "summary": "Al Jazeera reports that the Trump administration has posted more than 100 videos and hundreds of documents since February, most without explanation, with the latest batch arriving December 11. Former AARO head Sean Kirkpatrick and debunker Mick West are quoted as saying the releases skip rigorous vetting and show little beyond balloons, birds and blurry footage, while supporters in the House UAP Caucus praise the transparency.",
+    "date": "2026-12-25",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "UFO disclosure",
+      "Pentagon",
+      "AARO"
+    ],
+    "source_name": "Al Jazeera",
+    "source_url": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure",
+    "id": 80
+  },
+  {
+    "title": "Pacific Northwest Bigfoot Hunters React to Quietly Released Forest Service Records",
+    "summary": "Jefferson Public Radio looks at Forest Service Bigfoot records released earlier this year, including a 1982 probe of tracks in Washington's Mill Creek watershed where a hired tracker concluded the prints were a hoax. Cliff Barackman of the North American Bigfoot Center says the records are interesting but not new and argues the agency dismissed the tracks too quickly, a view most scientists do not share.",
+    "date": "2026-12-25",
+    "category": "bigfoot",
+    "category_name": "Bigfoot",
+    "tags": [
+      "Forest Service",
+      "Oregon",
+      "Track evidence"
+    ],
+    "source_name": "Jefferson Public Radio",
+    "source_url": "https://www.ijpr.org/wildlife/2026-12-24/for-bigfoot-hunters-in-oregon-and-california-the-truth-is-out-there",
+    "id": 81
+  },
+  {
+    "title": "Idaho Witness Calls Close Look at an Orange Object Near Nampa 'Life-Changing'",
+    "summary": "NewsRadio 1310 relays a National UFO Reporting Center entry in which a witness says a circular orange-gray object with a haze around it hovered roughly 150 feet above ground near Nampa on the evening of December 9. The witness says the five-minute sighting changed their outlook on UFOs; it is a single unverified report.",
+    "date": "2026-12-25",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "Idaho",
+      "NUFORC",
+      "Eyewitness report"
+    ],
+    "source_name": "NewsRadio 1310 KLIX",
+    "source_url": "https://newsradio1310.com/ixp/94/p/ufo-sightings-southern-idaho-2026/",
+    "id": 82
   }
 ]
