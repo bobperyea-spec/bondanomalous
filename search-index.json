@@ -1288,5 +1288,35 @@
     "source_name": "Parade",
     "source_url": "https://parade.com/entertainment/mountain-monsters-star-dies-at-69-after-health-issues",
     "id": 83
+  },
+  {
+    "title": "DNA From a 1931 Pelt Suggests the Spotted, Maned \"Marozi\" Was a Lion",
+    "summary": "A study in iScience sequenced DNA from the only known marozi pelt, held at London's Natural History Museum, and reports the animal's ancestry was entirely lion with no sign of leopard hybridization. The researchers say the DNA was too degraded to explain the spots, so the origin of the pattern remains unresolved.",
+    "date": "2026-12-28",
+    "category": "cryptids",
+    "category_name": "Cryptids",
+    "tags": [
+      "Marozi",
+      "Cryptid DNA",
+      "Africa"
+    ],
+    "source_name": "ScienceAlert",
+    "source_url": "https://www.sciencealert.com/dna-finally-reveals-the-identity-of-an-african-cryptid-with-a-lions-mane-and-a-leopards-spots",
+    "id": 87
+  },
+  {
+    "title": "Declassified British Files Show What French Military Investigators Said About Unexplained UFO Cases",
+    "summary": "Records tied to a 1976 UK inquiry describe a French Air Force report stating that a small share of UFO reports, about 8 percent, involved a phenomenon observers really saw that remained unidentified. The report did not claim extraterrestrial origin, and the dramatic headlines about \"beyond human technology\" go further than the documents do.",
+    "date": "2026-12-28",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "France",
+      "Declassified",
+      "UFO Files"
+    ],
+    "source_name": "IBTimes UK",
+    "source_url": "https://www.ibtimes.co.uk/french-ufo-report-unexplained-sightings-1841160",
+    "id": 88
   }
 ]
