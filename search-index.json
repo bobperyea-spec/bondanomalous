@@ -1378,5 +1378,50 @@
     "source_name": "The Express Gazette",
     "source_url": "https://express-gazette.com/science-space/loch-ness-monster-sightings-hit-a-record-high-register-shows-337791",
     "id": 92
+  },
+  {
+    "title": "UAP Council Concludes Kuwait Infrared Video Most Likely Shows a Flock of Birds",
+    "summary": "Leonard David reports that the UAP Science Advisory Council, led by Jacob Haqq-Misra with Avi Loeb as chair, examined an infrared video from the Pentagon's PURSUE release showing six dots near Qaruh Island, Kuwait. The authors say steady wingbeat flicker points to a small flock of birds, though the footage was originally filed as a U.S. Air Force crew sighting from July 2025.",
+    "date": "2026-12-31",
+    "category": "ufo-uap",
+    "category_name": "UFO & UAP",
+    "tags": [
+      "UAP",
+      "Pentagon Files",
+      "Debunking"
+    ],
+    "source_name": "Leonard David's Inside Outer Space",
+    "source_url": "https://www.leonarddavid.com/uap-analysis-of-u-s-air-force-crew-sighting/",
+    "id": 93
+  },
+  {
+    "title": "Skinwalker Ranch Team Says an Invisible Force Pushed a Helicopter Off Course",
+    "summary": "SoapCentral reports that during a helicopter test over the East Field at Skinwalker Ranch, a LiDAR scanner picked up an anomaly about 300 feet up that the crew could not see. Astrophysicist Travis Taylor claims an unseen force pushed the helicopter around in midair, a claim based on the team's own footage and not yet independently checked.",
+    "date": "2026-12-31",
+    "category": "skinwalker-ranch",
+    "category_name": "Skinwalker Ranch",
+    "tags": [
+      "Skinwalker Ranch",
+      "LiDAR",
+      "Travis Taylor"
+    ],
+    "source_name": "SoapCentral",
+    "source_url": "https://www.soapcentral.com/entertainment/strange-invisible-force-uap-hotspot-s-helicopter-experiment-uncovers-shocking-anomalies",
+    "id": 94
+  },
+  {
+    "title": "Year-End Roundup Revisits the Pentagon's Black Triangle Cases From 2026 UFO Files",
+    "summary": "A December 25 roundup of the Pentagon's 2026 releases highlights an FBI report of a dark triangular object with a 9 to 15 foot wingspan and an AARO case of a matte-black craft that hovered about 20 seconds before vanishing into a canyon. Neither agency has identified the objects, and officials say the files contain no proof of crashed ships or recovered bodies.",
+    "date": "2026-12-31",
+    "category": "ufo-triangle",
+    "category_name": "UFO Triangle",
+    "tags": [
+      "Black Triangle",
+      "AARO",
+      "Pentagon Files"
+    ],
+    "source_name": "DNYUZ",
+    "source_url": "https://dnyuz.com/2026/12/25/pentagons-biggest-2026-ufo-file-releases-from-silent-black-triangles-to-glowing-orbs/",
+    "id": 95
   }
 ]
